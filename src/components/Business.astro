@@ -1,0 +1,73 @@
+---
+// #business — a yellow field for another audience: HR and teams (B-F008, B-F015, UX-R007).
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+const steps = ["Бриф", "Тестування кожного співробітника", "Групи за рівнями і програма", "Заняття і звіти для HR"];
+---
+<section id="business" class="biz section--band on-seal" data-rec="UX-R007" aria-labelledby="biz-title">
+  <div class="container biz__grid">
+    <div class="biz__head">
+      <p class="biz__en" lang="en" aria-hidden="true">Language training for teams</p>
+      <h2 id="biz-title" class="h2">Навчання мов для команд</h2>
+      <p class="biz__lead">Корпоративна англійська та іспанська. Пропозиція за 1 день.</p>
+      <p class="biz__price"><span class="biz__num display">1000 грн</span> <span>за заняття для всієї групи</span></p>
+      <div class="biz__act">
+        <a class="btn btn--ink" href={contacts.phoneBusiness.href}><Icon name="phone" />Подзвонити щодо команди</a>
+        <p class="biz__contacts">
+          <a class="biz__link" href={contacts.phoneBusiness.href}>{contacts.phoneBusiness.label}</a>
+          <span class="biz__lbl">номер корпоративного напряму</span>
+        </p>
+        <p class="biz__contacts"><a class="biz__link" href={contacts.email.href}>{contacts.email.label}</a></p>
+      </div>
+    </div>
+    <div class="biz__body">
+      <ol class="biz__steps">
+        {steps.map((s) => <li><h3 class="biz__step">{s}</h3></li>)}
+      </ol>
+      <p class="biz__fields">Галузі, з якими працюємо: IT, продажі, фінанси, авіація, фарма, виробництво і спорт.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .biz { background: var(--color-seal); color: var(--color-ink); }
+  .biz__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
+  .biz__en { font-size: var(--text-sub); color: var(--color-muted); margin-bottom: var(--space-sm); }
+  .biz__lead { margin-top: var(--space-md); font-size: var(--text-sub); line-height: 1.4; max-width: 30ch; }
+  .biz__price { margin-top: var(--space-xl); display: grid; gap: var(--space-2xs); }
+  .biz__num { font-size: var(--text-bill-s); line-height: 1; font-variant-numeric: tabular-nums; }
+  .biz__act { margin-top: var(--space-xl); display: grid; gap: var(--space-sm); justify-items: start; }
+  .biz__act .btn { max-width: 100%; padding-inline: var(--space-md); }
+  .biz__contacts { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-sm); }
+  .biz__link {
+    display: inline-flex; align-items: center; min-height: 44px;
+    font-weight: var(--weight-strong);
+    text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em;
+    font-variant-numeric: tabular-nums;
+    transition: text-decoration-color var(--dur-micro) var(--ease-out);
+  }
+  .biz__link:hover { text-decoration-color: var(--color-muted); }
+  .biz__lbl { font-size: var(--text-sm); color: var(--color-muted); }
+  .biz__steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: minmax(0, 1fr); border-top: 2px solid var(--color-ink); }
+  .biz__steps li {
+    counter-increment: step;
+    display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: baseline; gap: var(--space-md);
+    padding-block: var(--space-lg);
+    border-bottom: 1px solid var(--color-rule-on-seal);
+  }
+  .biz__steps li::before {
+    content: counter(step);
+    font-family: var(--font-display); font-weight: var(--weight-display); font-stretch: var(--display-stretch);
+    font-size: var(--text-bill-s); line-height: 0.9;
+  }
+  .biz__step { font-family: var(--font-display); font-weight: var(--weight-display); font-stretch: var(--display-stretch); font-size: var(--text-title); line-height: 1.1; }
+  .biz__fields { margin-top: var(--space-lg); max-width: 52ch; }
+
+  @media (min-width: 40rem) {
+    .biz__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
+    .biz__steps li { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); padding-block: var(--space-lg) var(--space-xl); }
+  }
+  @media (min-width: 60rem) {
+    .biz__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-3xl); align-items: start; }
+  }
+</style>

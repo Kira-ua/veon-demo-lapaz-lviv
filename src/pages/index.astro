@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Directions from "../components/Directions.astro";
+import Method from "../components/Method.astro";
+import Prices from "../components/Prices.astro";
+import Founder from "../components/Founder.astro";
+import Business from "../components/Business.astro";
+import Faq from "../components/Faq.astro";
+import Path from "../components/Path.astro";
+import Trial from "../components/Trial.astro";
+import Footer from "../components/Footer.astro";
+import { faq } from "../data/faq";
+
+// SEO-R003 / C-004: EducationalOrganization + FAQPage (no links to the current site in the demo).
+const org = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: "La Paz, жива школа мов",
+  telephone: "+380952017092",
+  email: "info@lapaz.lviv.ua",
+  address: { "@type": "PostalAddress", streetAddress: "вул. Ірини Калинець, 9", addressLocality: "Львів", addressCountry: "UA" },
+  areaServed: ["Львів", "Запоріжжя", "Онлайн"],
+  sameAs: ["https://www.instagram.com/la_paz_centro_lviv/"],
+};
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+---
+<Base lang="uk" title="La Paz — жива школа мов у Львові, Запоріжжі та онлайн" description="Англійська, іспанська, німецька та українська для іноземців. Групи до 6 людей, 90% уроку — мовою, яку вивчаєте. Пробне заняття.">
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" data-rec="SEO-R002,SEO-R003" set:html={JSON.stringify(org)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  </Fragment>
+  <Header slot="header" />
+  <Hero />
+  <Directions />
+  <Method />
+  <Prices />
+  <Founder />
+  <Business />
+  <Faq />
+  <Path />
+  <Trial />
+  <Footer slot="footer" />
+</Base>

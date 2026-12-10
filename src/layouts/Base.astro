@@ -1,0 +1,39 @@
+---
+import "@fontsource-variable/noto-sans-display/wdth.css";
+import "@fontsource-variable/ubuntu-sans/wght.css";
+import "../styles/tokens.css";
+import "../styles/global.css";
+import bodyCyr from "@fontsource-variable/ubuntu-sans/files/ubuntu-sans-cyrillic-wght-normal.woff2?url";
+
+interface Props { lang: string; title: string; description: string; canonical?: string; }
+const { lang, title, description, canonical } = Astro.props;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="uk_UA" />
+    <meta name="theme-color" content="#F5F3F2" />
+    <meta name="robots" content="noindex" />
+    <link rel="preload" href={bodyCyr} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+    <style is:global>
+      html, body { overflow-x: clip; }
+    </style>
+  </head>
+  <body id="top" data-rec="SPD-R001,SPD-R002">
+    <a class="skip-link" href="#main" data-rec="SPD-R009">{lang.startsWith("uk") ? "До змісту" : lang.startsWith("ru") ? "К содержанию" : "Skip to content"}</a>
+    <slot name="header" />
+    <main id="main" data-rec="SPD-R009"><slot /></main>
+    <slot name="footer" />
+    <script src="../scripts/reveal.ts"></script>
+    <script src="../scripts/ui.ts"></script>
+  </body>
+</html>

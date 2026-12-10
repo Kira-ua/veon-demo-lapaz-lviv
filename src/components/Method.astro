@@ -1,0 +1,46 @@
+---
+// #method — dark «screen»: 90% as the main fact, a real lesson photo with a subtitle (concept §8 row 3, B-F004, B-F005, B-F009).
+import { Picture } from "astro:assets";
+import lesson from "../assets/gallery-01.jpg";
+---
+<section id="method" class="method section--band on-ink" aria-labelledby="method-title">
+  <div class="container method__grid">
+    <div class="method__text">
+      <p class="sub-foreign method__es" lang="es" aria-hidden="true">El 90 % de la clase transcurre en el idioma que estudias</p>
+      <p class="method__fig display" aria-hidden="true">90%</p>
+      <h2 id="method-title" class="h2 method__h"><span class="visually-hidden">90% </span>уроку — мовою, яку вивчаєте</h2>
+      <ul class="method__facts" role="list">
+        <li>Фільми, серіали та ігри замість зубріння</li>
+        <li>Групи до 6 людей</li>
+        <li>Розмовний клуб з носіями мови</li>
+      </ul>
+    </div>
+    <figure class="frame method__frame" data-reveal>
+      <Picture src={lesson} formats={["avif", "webp"]} widths={[400, 640, 900]} sizes="(min-width: 60rem) 40vw, 100vw" alt="Заняття La Paz: настільні ігри англійською" loading="lazy" decoding="async" class="method__img" />
+      <figcaption class="frame__band"><span class="sub cue">Заняття: настільні ігри англійською</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .method { background: var(--color-ink); color: var(--color-on-ink); }
+  .method__grid { display: grid; gap: var(--space-xl); }
+  .method__es { font-size: var(--text-sm); max-width: 44ch; }
+  .method__fig { margin-top: var(--space-md); font-size: var(--text-figure); line-height: 0.85; color: var(--color-seal); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .method__h { margin-top: var(--space-xs); color: var(--color-on-ink); max-width: 16ch; }
+  .method__facts { list-style: none; margin-top: var(--space-xl); border-top: 1px solid var(--color-rule-on-ink); }
+  .method__facts li {
+    padding-block: var(--space-md);
+    border-bottom: 1px solid var(--color-rule-on-ink);
+    font-size: var(--text-sub);
+    line-height: 1.35;
+  }
+  .method__frame { border: 1px solid var(--color-rule-on-ink); }
+  .method__frame :global(picture), .method__frame :global(img) { display: block; width: 100%; }
+  .method__frame :global(img) { aspect-ratio: 4 / 5; object-fit: cover; height: auto; }
+
+  @media (min-width: 60rem) {
+    .method__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: var(--space-3xl); align-items: center; }
+    .method__es { font-size: var(--text-sub); }
+  }
+</style>

@@ -1,0 +1,37 @@
+---
+// #founder — asymmetric: name large on the left, a narrow portrait frame with her own words as the subtitle (B-F012).
+import { Picture } from "astro:assets";
+import yanina from "../assets/yanina.jpg";
+---
+<section id="founder" class="founder section" aria-labelledby="founder-title">
+  <div class="container founder__grid">
+    <div class="founder__text">
+      <h2 id="founder-title" class="h2">Школа, у якій сама хотіла б учитися</h2>
+      <p class="founder__name display">Яніна Пікуленко</p>
+      <p class="founder__role muted">засновниця La Paz</p>
+    </div>
+    <figure class="frame founder__frame" data-reveal>
+      <Picture src={yanina} formats={["avif", "webp"]} widths={[400, 481]} sizes="(min-width: 60rem) 481px, 100vw" alt="Яніна Пікуленко, засновниця La Paz" loading="lazy" decoding="async" />
+      <figcaption class="frame__band">
+        <blockquote class="cue"><p class="sub">Привіт, я Яніна. Зібрала команду, з якою сама хотіла б учитися.</p></blockquote>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .founder__grid { display: grid; gap: var(--space-xl); }
+  .founder__name { margin-top: var(--space-xl); font-size: var(--text-bill-s); line-height: 1; }
+  .founder__role { margin-top: var(--space-xs); font-size: var(--text-sub); }
+  .founder__frame :global(picture), .founder__frame :global(img) { display: block; width: 100%; height: auto; }
+  .founder__frame :global(img) { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
+  @media (min-width: 40rem) and (max-width: 59.99rem) {
+    .founder__frame { max-width: 26rem; }
+  }
+  @media (min-width: 60rem) {
+    /* Heading centred against the portrait, portrait pushed to the right edge: no empty top-left */
+    .founder__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: center; }
+    .founder__text { grid-column: 1 / span 7; }
+    .founder__frame { grid-column: 8 / span 5; max-width: 481px; width: 100%; justify-self: end; }
+  }
+</style>

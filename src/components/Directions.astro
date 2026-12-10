@@ -1,0 +1,134 @@
+---
+// #directions — a billing block: languages named in their own language, Ukrainian subtitle plates (concept §8 row 2, UX-R001).
+import FutureLink from "./FutureLink.astro";
+import { FUTURE } from "../data/site";
+// Permanent visible marker for pages that are not built yet (the tooltip alone is invisible on touch).
+const SOON = "Окрема сторінка скоро";
+
+const langs = [
+  { name: "English", lang: "en", sub: "англійська", fact: "Групові, парні та індивідуальні заняття. Львів і онлайн.", size: "l" },
+  { name: "Español", lang: "es", sub: "іспанська з нуля", fact: "Для переїзду, роботи, подорожей і для себе. Програма на іспанських фільмах.", size: "l" },
+  { name: "Deutsch", lang: "de", sub: "німецька", fact: "Львів та онлайн.", size: "s" },
+  { name: "Українська", lang: "uk", sub: "Ukrainian for foreigners", subLang: "en", fact: "Від алфавіту до C1: групи, пари, індивідуально.", size: "s" },
+] as const;
+
+const formats = [
+  { title: "Дітям від 6 років", fact: "Англійська та іспанська, 60 хвилин, будні, субота або онлайн." },
+  { title: "Англійська для IT", fact: "Дейлі, співбесіди, листування, public speaking. B1→B2." },
+  { title: "Розмовний клуб з носіями", fact: "Англійська та іспанська від A1, Львів або онлайн." },
+] as const;
+---
+<section id="directions" class="dir section" data-rec="UX-R001,UX-R006" aria-labelledby="dir-title">
+  <div class="container">
+    <h2 id="dir-title" class="h2 dir__title">Яку мову вчимо?</h2>
+    <ul class="bill" role="list">
+      {langs.map((l) => (
+        <li class:list={["bill__row", `bill__row--${l.size}`]}>
+          <FutureLink note={FUTURE} class="bill__link">
+            <span class="bill__name display" lang={l.lang}>{l.name}</span>
+            <span class="bill__sub"><span class="sub sub--plate" lang={"subLang" in l ? l.subLang : undefined}>{l.sub}</span></span>
+            <span class="bill__fact">{l.fact}</span>
+            <span class="soon" aria-hidden="true">{SOON}</span>
+          </FutureLink>
+        </li>
+      ))}
+    </ul>
+    <ul class="fmt" role="list">
+      {formats.map((f) => (
+        <li class="fmt__item">
+          <FutureLink note={FUTURE} class="fmt__link">
+            <span class="fmt__title display">{f.title}</span>
+            <span class="fmt__fact">{f.fact}</span>
+            <span class="soon" aria-hidden="true">{SOON}</span>
+          </FutureLink>
+        </li>
+      ))}
+      <li class="fmt__item">
+        <a class="fmt__link fmt__link--anchor" href="#business" data-rec="UX-R007">
+          <span class="fmt__title display">Для компаній</span>
+          <span class="fmt__fact">Тестування кожного співробітника і звіти для HR.</span>
+          <span class="soon soon--go" aria-hidden="true">Докладніше нижче ↓</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .dir__title { margin-bottom: var(--space-xl); }
+  .bill { list-style: none; border-top: 2px solid var(--color-ink); }
+  .bill__row { border-bottom: 1px solid var(--color-rule); }
+  :global(.bill__link) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-sm);
+    width: 100%;
+    padding-block: var(--space-lg);
+    outline-offset: 4px;
+  }
+  .bill__name {
+    position: relative;
+    justify-self: start;
+    font-size: var(--text-bill);
+    line-height: 1.1;
+    padding-bottom: var(--space-xs);
+  }
+  .bill__row--s .bill__name { font-size: var(--text-bill-s); }
+  .bill__sub { display: block; }
+  .bill__fact { color: var(--color-muted); max-width: 40ch; }
+  /* Inactive items: no link-like hover; the permanent «soon» label replaces the tooltip */
+  :global(.bill__link .future-link__note[aria-hidden="true"]), :global(.fmt__link .future-link__note[aria-hidden="true"]) { display: none; }
+  .soon {
+    justify-self: start;
+    margin-top: var(--space-2xs);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    border: 1px dashed var(--color-rule);
+    border-radius: var(--radius);
+    padding: var(--space-3xs) var(--space-xs);
+    transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+  }
+  .soon--go { border-style: solid; border-color: var(--color-signal-ink); color: var(--color-signal-ink); }
+
+  .fmt { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); margin-top: var(--space-2xl); border-top: 1px solid var(--color-ink); }
+  .fmt__item { border-bottom: 1px solid var(--color-rule); }
+  :global(.fmt__link) {
+    display: grid !important;
+    gap: var(--space-2xs);
+    width: 100%;
+    padding-block: var(--space-md) var(--space-lg);
+    text-decoration: none;
+    color: inherit;
+  }
+  .fmt__title { font-size: var(--text-format); line-height: 1.05; transition: color var(--dur-short) var(--ease-out); }
+  .fmt__fact { font-size: var(--text-sm); color: var(--color-muted); max-width: 34ch; }
+  /* Only the real anchor reacts like a link; same resting look as its neighbours */
+  .fmt__link--anchor:hover .fmt__title, .fmt__link--anchor:focus-visible .fmt__title { color: var(--color-signal-ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+  .fmt__link--anchor:hover .soon--go { background: var(--color-signal-ink); color: var(--color-paper); }
+
+  @media (min-width: 40rem) {
+    .fmt { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
+  }
+  @media (min-width: 60rem) {
+    .dir__title { margin-bottom: var(--space-2xl); }
+    .bill { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
+    .bill__row--l { grid-column: 1 / -1; }
+    /* Large rows: the fact sits right after the name, on its baseline, not at the far edge */
+    .bill__row--l :global(.bill__link) {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: "name fact" "sub soon";
+      align-items: end;
+      column-gap: var(--space-xl);
+      padding-block: var(--space-xl);
+    }
+    .bill__row--l .bill__name { grid-area: name; }
+    .bill__row--l .bill__sub { grid-area: sub; }
+    .bill__row--l .bill__fact { grid-area: fact; align-self: end; padding-bottom: var(--space-sm); }
+    .bill__row--l .soon { grid-area: soon; align-self: center; }
+    .fmt { grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 0; }
+    .fmt__item { border-bottom: 0; border-top: 1px solid var(--color-ink); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fmt__title, .soon { transition: none; }
+  }
+</style>

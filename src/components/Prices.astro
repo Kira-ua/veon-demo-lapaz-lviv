@@ -1,0 +1,115 @@
+---
+// #prices — tinted well, a switcher by format (concept §8 row 4; sums B-F010 await the client, UX-R009).
+const plans = [
+  { id: "group", tab: "Групові", amount: "3000", note: "за 8 занять у групі до 6 людей, оплата помісячно" },
+  { id: "pair", tab: "Парні", amount: "3900", note: "за 8 занять удвох, оплата помісячно" },
+  { id: "solo", tab: "Індивідуальні", amount: "5200", note: "за 8 індивідуальних занять, оплата помісячно" },
+] as const;
+---
+<section id="prices" class="prices section" aria-labelledby="prices-title">
+  <div class="container prices__grid">
+    <div class="prices__head">
+      <h2 id="prices-title" class="h2">Скільки коштує навчання</h2>
+      <p class="prices__for muted">Англійська або іспанська для дорослих.</p>
+    </div>
+    <div class="prices__main">
+      <div class="switch" data-switch>
+        <div class="tabs" role="tablist" aria-label="Формат занять" hidden>
+          {plans.map((p, i) => (
+            <button class="tab" type="button" role="tab" id={`tab-${p.id}`} aria-controls={`plan-${p.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{p.tab}</button>
+          ))}
+        </div>
+        {plans.map((p) => (
+          <div class="plan" role="tabpanel" id={`plan-${p.id}`} aria-labelledby={`tab-${p.id}`} tabindex="0">
+            <p class="plan__name">{p.tab}</p>
+            <p class="plan__amount display"><span class="plan__num">{p.amount}</span> <span class="plan__cur">грн</span></p>
+            <p class="plan__note">{p.note}</p>
+          </div>
+        ))}
+      </div>
+      <p class="prices__seal"><span class="sub sub--plate">Ціна не росте. Ніколи.</span></p>
+      <p class="prices__family">−5% усій родині.</p>
+      <a class="btn prices__cta" href="#trial" data-rec="UX-R002">Записатися на пробне</a>
+      <p class="small muted prices__src">Суми — з прайсу школи; актуальну вартість підтвердить менеджер.</p>
+    </div>
+    <dl class="prices__other" aria-label="Інші формати">
+      <div class="prices__row">
+        <dt>Англійська для IT</dt>
+        <dd><span class="prices__val">1000 грн</span> за заняття</dd>
+      </div>
+      <div class="prices__row">
+        <dt>Розмовний клуб з носіями</dt>
+        <dd><span class="prices__val">400 грн</span> за годину</dd>
+      </div>
+      <div class="prices__row">
+        <dt>Навчання для команд</dt>
+        <dd><span class="prices__val">1000 грн</span> за заняття для всієї групи</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .prices { background: var(--color-paper-2); }
+  .prices__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
+  .prices__head { display: grid; gap: var(--space-sm); }
+  .tabs {
+    display: flex;
+    gap: var(--space-2xs);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding: var(--space-2xs);
+    margin: calc(-1 * var(--space-2xs));
+  }
+  .tab {
+    flex-shrink: 0;
+    min-height: 48px;
+    padding: 0 var(--space-md);
+    border: 1px solid var(--color-input-border);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    font-weight: var(--weight-strong);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+  }
+  .tab:hover { background: var(--color-paper); }
+  .tab[aria-selected="true"] { background: var(--color-signal); border-color: var(--color-signal); color: var(--color-on-signal); }
+  .tab:active { transform: scale(0.98); }
+  .plan { padding-block: var(--space-lg) var(--space-md); border-radius: var(--radius); }
+  .plan + .plan { border-top: 1px solid var(--color-rule); }
+  :global(.js) .plan + .plan { border-top: 0; }
+  :global(.js) .plan__name { display: none; }
+  .plan__name { font-weight: var(--weight-strong); }
+  .plan__amount { font-size: var(--text-amount); line-height: 0.95; font-variant-numeric: tabular-nums; }
+  .plan__cur { font-size: 0.4em; }
+  .plan__note { margin-top: var(--space-xs); font-size: var(--text-sub); line-height: 1.4; max-width: 34ch; }
+  /* Motion 4: the sum changes with a short rise */
+  .plan.is-entering .plan__amount, .plan.is-entering .plan__note { animation: plan-in var(--dur-tab) var(--ease-out) both; }
+  @keyframes plan-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .prices__seal { margin-top: var(--space-lg); }
+  .prices__family { margin-top: var(--space-sm); font-weight: var(--weight-strong); }
+  .prices__cta { margin-top: var(--space-xl); }
+  .prices__src { margin-top: var(--space-md); max-width: 46ch; }
+  .prices__other { margin: 0; border-top: 2px solid var(--color-ink); }
+  .prices__row { display: grid; gap: var(--space-2xs); padding-block: var(--space-lg); border-bottom: 1px solid var(--color-rule); }
+  .prices__row dt { font-family: var(--font-display); font-weight: var(--weight-display); font-stretch: var(--display-stretch); font-size: var(--text-title); line-height: 1.1; }
+  .prices__row dd { margin: 0; color: var(--color-muted); }
+  .prices__val { color: var(--color-ink); font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
+
+  @media (min-width: 60rem) {
+    .prices__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-3xl); row-gap: var(--space-xl); align-items: start; }
+    /* «Інші формати» starts level with the heading, right column has no empty block */
+    .prices__head { grid-column: 1; grid-row: 1; }
+    .prices__main { grid-column: 1; grid-row: 2; }
+    .prices__other { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .plan.is-entering .plan__amount, .plan.is-entering .plan__note { animation: none; }
+    .tab:active { transform: none; }
+  }
+</style>

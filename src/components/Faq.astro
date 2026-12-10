@@ -1,0 +1,61 @@
+---
+// #faq — questions in the visitor's words, answers only from facts (UX-R012).
+import FutureLink from "./FutureLink.astro";
+import { faq } from "../data/faq";
+import { FUTURE } from "../data/site";
+---
+<section id="faq" class="faq section" data-rec="UX-R012" aria-labelledby="faq-title">
+  <div class="container faq__grid">
+    <h2 id="faq-title" class="h2 faq__title">Що зазвичай питають перед першим уроком</h2>
+    <div class="faq__list">
+      {faq.map((f, i) => (
+        <details class="qa" name="faq">
+          <summary class="qa__q"><h3 class="qa__h">{f.q}</h3><span class="qa__mark" aria-hidden="true"></span></summary>
+          <div class="qa__a">
+            <p>{f.a}</p>
+            {i === 1 && (
+              <p class="qa__more">
+                <FutureLink note={FUTURE} class="qa__future">Пройти тест рівня</FutureLink>
+                <a class="link" href="#path">Як проходить старт</a>
+              </p>
+            )}
+            {i === 3 && <p class="qa__more"><a class="link" href="#prices">Ціни</a></p>}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq__grid { display: grid; gap: var(--space-xl); }
+  .faq__list { border-top: 2px solid var(--color-ink); }
+  .qa { border-bottom: 1px solid var(--color-rule); }
+  .qa__q {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-md);
+    min-height: 64px; padding-block: var(--space-md);
+    cursor: pointer; list-style: none;
+    border-radius: var(--radius);
+  }
+  .qa__q::-webkit-details-marker { display: none; }
+  .qa__h { font-family: var(--font-body); font-weight: var(--weight-strong); font-size: var(--text-sub); line-height: 1.35; transition: color var(--dur-micro) var(--ease-out); }
+  .qa__q:hover .qa__h { color: var(--color-signal-ink); }
+  .qa__mark { position: relative; width: 20px; height: 20px; flex-shrink: 0; }
+  .qa__mark::before, .qa__mark::after {
+    content: ""; position: absolute; left: 0; top: 9px; width: 20px; height: 2px; background: var(--color-ink);
+    transition: transform var(--dur-short) var(--ease-in-out);
+  }
+  .qa__mark::after { transform: rotate(90deg); }
+  .qa[open] .qa__mark::after { transform: rotate(0deg); }
+  .qa__a { padding-bottom: var(--space-lg); max-width: var(--measure); display: grid; gap: var(--space-sm); }
+  .qa__more { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); }
+  :global(.qa__future) { min-height: 44px; font-weight: var(--weight-strong); color: var(--color-muted); text-decoration: underline dotted; text-underline-offset: 0.2em; }
+  @media (min-width: 60rem) {
+    .faq__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+    .faq__title { grid-column: 1 / span 4; align-self: start; position: sticky; top: calc(var(--header-h) + var(--space-xl)); }
+    .faq__list { grid-column: 5 / span 8; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .qa__mark::before, .qa__mark::after { transition: none; }
+  }
+</style>

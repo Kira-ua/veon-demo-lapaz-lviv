@@ -1,0 +1,126 @@
+---
+// #trial — the closing ink screen: real channels with labels, places, a form mock-up with an inactive send (demo.md §6), the last subtitle.
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, FORM_NOTE } from "../data/site";
+const ways = ["Дзвінок", "Telegram", "Viber", "WhatsApp"];
+---
+<section id="trial" class="trial section--band on-ink" data-rec="UX-R002,UX-R007" aria-labelledby="trial-title">
+  <div class="container">
+    <h2 id="trial-title" class="h2 trial__title">Запишіться на пробне заняття</h2>
+    <p class="trial__lead">Напишіть у зручний месенджер або подзвоніть: підберемо мову, формат і час.</p>
+    <div class="trial__grid">
+      <div class="trial__ch">
+        <ul class="ch" role="list">
+          <li><a class="ch__btn" href={contacts.telegram} rel="noopener"><Icon name="telegram" /><span class="ch__name">Telegram</span><span class="ch__hint">написати</span></a></li>
+          <li><a class="ch__btn" href={contacts.whatsapp} rel="noopener"><Icon name="whatsapp" /><span class="ch__name">WhatsApp</span><span class="ch__hint">написати</span></a></li>
+          <li><a class="ch__btn" href={contacts.viber}><Icon name="viber" /><span class="ch__name">Viber</span><span class="ch__hint">написати</span></a></li>
+          <li><a class="ch__btn ch__btn--main" href={contacts.phone.href}><Icon name="phone" /><span class="ch__name">Подзвонити</span><span class="ch__hint">{contacts.phone.label}</span></a></li>
+          <li><a class="ch__btn" href={contacts.email.href}><Icon name="mail" /><span class="ch__name">E-mail</span><span class="ch__hint">{contacts.email.label}</span></a></li>
+        </ul>
+        <dl class="places">
+          <div><dt>Львів</dt><dd><a class="places__map" href={contacts.mapLviv} target="_blank" rel="noopener">вул. Ірини Калинець, 9, біля Політехніки<span class="visually-hidden"> (Google Maps, нова вкладка)</span></a></dd></div>
+          <div><dt>Запоріжжя</dt><dd>філія La Paz</dd></div>
+          <div><dt>Онлайн</dt><dd>з будь-якої країни</dd></div>
+        </dl>
+      </div>
+      <form class="mock" data-endpoint="" aria-labelledby="mock-title" novalidate>
+        <p id="mock-title" class="mock__title">Або залиште контакт</p>
+        <div class="fld">
+          <label for="f-name">Ім'я</label>
+          <input id="f-name" name="name" type="text" autocomplete="given-name" />
+        </div>
+        <div class="fld">
+          <label for="f-phone">Телефон</label>
+          <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380" aria-describedby="f-phone-help" />
+          <p id="f-phone-help" class="fld__help">Номер у форматі +380…</p>
+        </div>
+        <fieldset class="seg">
+          <legend>Як зв'язатися</legend>
+          <div class="seg__row">
+            {ways.map((w, i) => (
+              <span class="seg__opt"><input type="radio" name="way" id={`way-${i}`} value={w} checked={i === 0} /><label for={`way-${i}`}>{w}</label></span>
+            ))}
+          </div>
+        </fieldset>
+        <FutureLink note={FORM_NOTE} class="btn mock__send">Надіслати заявку</FutureLink>
+        <p class="mock__note">{FORM_NOTE}. Поки що пишіть у Telegram, Viber, WhatsApp або телефонуйте.</p>
+      </form>
+    </div>
+    <div class="trial__end" data-reveal>
+      <p class="sub-foreign trial__es cue" lang="es" aria-hidden="true">¡Nos vemos en clase!</p>
+      <p class="sub trial__uk cue">До зустрічі на уроці.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .trial { background: var(--color-ink); color: var(--color-on-ink); }
+  .trial__lead { margin-top: var(--space-md); font-size: var(--text-sub); line-height: 1.4; color: var(--color-on-ink-muted); max-width: 44ch; }
+  .trial__grid { display: grid; gap: var(--space-2xl); margin-top: var(--space-2xl); }
+  .ch { list-style: none; display: grid; gap: var(--space-xs); }
+  .ch__btn {
+    display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-sm); row-gap: var(--space-2xs);
+    white-space: nowrap;
+    min-height: var(--control-h); padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--color-rule-on-ink); border-radius: var(--radius);
+    color: var(--color-on-ink); text-decoration: none;
+    transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  }
+  .ch__btn:hover { border-color: var(--color-seal); background: var(--color-ink-hover); }
+  .ch__btn:active { transform: scale(0.98); }
+  .ch__btn--main { background: var(--color-signal); border-color: var(--color-signal); color: var(--color-on-signal); }
+  .ch__btn--main:hover { background: var(--color-signal-hover); border-color: var(--color-signal-hover); }
+  .ch__btn--main .ch__hint { color: var(--color-on-signal); }
+  .ch__name { font-weight: var(--weight-strong); font-size: var(--text-sub); }
+  .ch__hint { margin-left: auto; font-size: var(--text-sm); color: var(--color-on-ink-muted); font-variant-numeric: tabular-nums; }
+  .places { margin: var(--space-xl) 0 0; display: grid; gap: var(--space-md); border-top: 1px solid var(--color-rule-on-ink); padding-top: var(--space-lg); }
+  .places dt { font-family: var(--font-display); font-weight: var(--weight-display); font-stretch: var(--display-stretch); font-size: var(--text-title); line-height: 1.1; color: var(--color-seal); }
+  .places dd { margin: 0; color: var(--color-on-ink-muted); }
+  .places__map { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: color var(--dur-micro) var(--ease-out); }
+  .places__map:hover { color: var(--color-seal); text-decoration-thickness: 2px; }
+
+  .mock { display: grid; gap: var(--space-lg); align-content: start; padding: var(--space-lg); border: 1px solid var(--color-rule-on-ink); border-radius: var(--radius); }
+  .mock__title { font-family: var(--font-display); font-weight: var(--weight-display); font-stretch: var(--display-stretch); font-size: var(--text-title); line-height: 1.1; }
+  .fld { display: grid; gap: var(--space-xs); }
+  .fld label, .seg legend { font-weight: var(--weight-strong); font-size: var(--text-sm); }
+  .fld input {
+    min-height: var(--control-h); padding: 0 var(--space-md);
+    border: 1px solid var(--color-input-border); border-radius: var(--radius);
+    background: var(--color-paper); color: var(--color-ink);
+    font: inherit; font-size: max(16px, var(--text-body));
+  }
+  .fld input::placeholder { color: var(--color-muted); }
+  .fld input:focus-visible { outline: 3px solid var(--color-seal); outline-offset: 2px; }
+  .fld__help { font-size: var(--text-sm); color: var(--color-on-ink-muted); min-height: 1lh; }
+  .seg { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .seg legend { padding: 0; margin-bottom: var(--space-xs); }
+  .seg__row { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+  .seg__opt { position: relative; }
+  .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .seg label {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md);
+    border: 1px solid var(--color-rule-on-ink); border-radius: var(--radius); cursor: pointer;
+    transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+  }
+  .seg label:hover { border-color: var(--color-on-ink-muted); }
+  .seg input:checked + label { background: var(--color-on-ink); color: var(--color-ink); border-color: var(--color-on-ink); }
+  .seg input:focus-visible + label { outline: 3px solid var(--color-seal); outline-offset: 2px; }
+  :global(.mock__send) { justify-self: start; opacity: 0.55; cursor: not-allowed !important; }
+  :global(.mock__send:hover) { background: var(--color-signal) !important; border-color: var(--color-signal) !important; }
+  :global(.mock__send:active) { transform: none !important; }
+  .mock__note { font-size: var(--text-sm); color: var(--color-on-ink-muted); }
+
+  .trial__end { margin-top: var(--space-3xl); padding-top: var(--space-xl); border-top: 1px solid var(--color-rule-on-ink); text-align: center; display: grid; gap: var(--space-xs); justify-items: center; }
+  .trial__es { font-size: var(--text-sub); }
+  .trial__uk { font-size: var(--text-h2); font-family: var(--font-body); }
+  .trial__end.is-visible .trial__uk { transition-delay: 350ms; }
+
+  @media (min-width: 60rem) {
+    .trial__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: var(--space-3xl); }
+    .places { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ch__btn:active { transform: none; }
+  }
+</style>

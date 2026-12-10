@@ -1,0 +1,28 @@
+{
+  "name": "veon-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "typecheck": "astro check",
+    "test": "node tests/e2e/home.mjs",
+    "test:e2e": "node tests/e2e/home.mjs",
+    "postbuild": "node scripts/veon-event.mjs demo_build"
+  },
+  "engines": {
+    "node": ">=18.20.8"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@fontsource-variable/noto-sans-display": "^5.3.1",
+    "@fontsource-variable/ubuntu-sans": "^5.3.1",
+    "astro": "5.14.1",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "@astrojs/language-server": "2.15.4"
+  }
+}

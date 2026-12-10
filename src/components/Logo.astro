@@ -1,0 +1,15 @@
+---
+// Client logo, original PNG from the client's site (no redraw). Links to the top of the homepage.
+import { Image } from "astro:assets";
+import logo from "../assets/logo-lapaz.png";
+interface Props { height?: number; class?: string; lazy?: boolean; }
+const { height = 40, class: cls, lazy = false } = Astro.props;
+const width = Math.round((logo.width / logo.height) * height);
+---
+<a class:list={["logo", cls]} href="#top" aria-label="La Paz, на початок сторінки">
+  <Image src={logo} alt="La Paz" width={width} height={height} densities={[1, 2]} format="webp" loading={lazy ? "lazy" : "eager"} />
+</a>
+<style>
+  .logo { display: inline-flex; align-items: center; min-height: 44px; flex-shrink: 0; border-radius: var(--radius); }
+  .logo :global(img) { display: block; height: auto; }
+</style>

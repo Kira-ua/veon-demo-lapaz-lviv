@@ -1,0 +1,152 @@
+---
+// Fixed header: logo → #top, 5 anchors, phone (wide screens), «Пробне заняття», EN (future page).
+// Under 64rem: logo, «Пробне», menu (popover — opens without scripting too).
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, nav, FUTURE } from "../data/site";
+---
+<header class="hdr" data-rec="UX-R002,UX-R007">
+  <div class="hdr__in">
+    <Logo height={40} class="hdr__logo" />
+    <nav class="hdr__nav" aria-label="Розділи головної">
+      <ul class="hdr__links">
+        {nav.map((n) => <li><a class="hdr__link" href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="hdr__end">
+      <a class="hdr__phone" href={contacts.phone.href}><Icon name="phone" /><span>{contacts.phone.label}</span></a>
+      <FutureLink note={FUTURE} class="hdr__lang"><span lang="en">EN</span></FutureLink>
+      <a class="btn btn--sm hdr__cta" href="#trial" data-rec="UX-R002"><span class="hdr__cta-long">Пробне заняття</span><span class="hdr__cta-short">Пробне</span></a>
+      <button class="hdr__burger" type="button" popovertarget="menu" aria-controls="menu">
+        <Icon name="menu" /><span class="visually-hidden">Меню</span>
+      </button>
+    </div>
+  </div>
+  <div id="menu" class="menu" popover>
+    <div class="menu__top">
+      <Logo height={36} lazy />
+      <button class="menu__close" type="button" popovertarget="menu" popovertargetaction="hide">
+        <Icon name="close" /><span class="visually-hidden">Закрити меню</span>
+      </button>
+    </div>
+    <nav aria-label="Меню">
+      <ul class="menu__links">
+        {nav.map((n) => <li><a class="menu__link" href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <p class="menu__label small muted">Напишіть або подзвоніть</p>
+    <ul class="menu__channels">
+      <li><a class="menu__ch" href={contacts.telegram} rel="noopener"><Icon name="telegram" />Telegram</a></li>
+      <li><a class="menu__ch" href={contacts.whatsapp} rel="noopener"><Icon name="whatsapp" />WhatsApp</a></li>
+      <li><a class="menu__ch" href={contacts.viber}><Icon name="viber" />Viber</a></li>
+    </ul>
+    <a class="btn menu__phone" href={contacts.phone.href}><Icon name="phone" />{contacts.phone.label}</a>
+    <a class="menu__biz" href={contacts.phoneBusiness.href}><span class="small muted">Для компаній</span><span class="menu__biz-num">{contacts.phoneBusiness.label}</span></a>
+    <FutureLink note={FUTURE} class="menu__lang"><span lang="en">English version</span></FutureLink>
+  </div>
+</header>
+
+<style>
+  .hdr {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky-nav);
+    background: var(--color-paper);
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .hdr__in {
+    width: min(100% - 2 * var(--gutter), var(--container));
+    margin-inline: auto;
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+  .hdr__in :global(.hdr__logo img) { height: 32px; width: auto; }
+  .hdr__nav { display: none; }
+  .hdr__links { list-style: none; display: flex; gap: var(--space-lg); }
+  .hdr__link {
+    display: inline-flex; align-items: center; min-height: 44px;
+    font-size: var(--text-body);
+    text-decoration: none;
+    white-space: nowrap;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+    transition: color var(--dur-micro) var(--ease-out);
+  }
+  .hdr__link:hover { color: var(--color-signal-ink); text-decoration-line: underline; }
+  .hdr__end { margin-left: auto; display: flex; align-items: center; gap: var(--space-xs); }
+  .hdr__phone {
+    display: none; align-items: center; gap: var(--space-xs); min-height: 44px;
+    font-weight: var(--weight-strong); text-decoration: none; white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    transition: color var(--dur-micro) var(--ease-out);
+  }
+  .hdr__phone:hover { color: var(--color-signal-ink); }
+  .hdr__phone :global(.icon) { width: 20px; height: 20px; }
+  :global(.hdr__lang) { display: none !important; min-height: 44px; padding-inline: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
+  :global(.hdr__lang .future-link__note) { left: auto !important; right: 0; }
+  .hdr__cta-long { display: none; }
+  .hdr__burger, .menu__close {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; padding: 0;
+    border: 1px solid var(--color-rule); border-radius: var(--radius);
+    background: transparent; color: var(--color-ink); cursor: pointer;
+    transition: background-color var(--dur-micro) var(--ease-out);
+  }
+  .hdr__burger:hover, .menu__close:hover { background: var(--color-paper-2); }
+
+  /* Mobile menu (popover) */
+  .menu {
+    position: fixed; inset: 0 0 auto auto;
+    width: min(100%, 26rem); height: 100dvh; max-height: none;
+    margin: 0; padding: var(--space-md) var(--gutter) var(--space-xl);
+    border: 0; border-left: 1px solid var(--color-rule);
+    background: var(--color-paper); color: var(--color-ink);
+    overflow-y: auto;
+  }
+  .menu::backdrop { background: color-mix(in oklab, var(--color-ink) 40%, transparent); }
+  .menu__top { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin-bottom: var(--space-lg); }
+  .menu__links { list-style: none; border-top: 1px solid var(--color-rule); }
+  .menu__link {
+    display: flex; align-items: center; min-height: 56px;
+    border-bottom: 1px solid var(--color-rule);
+    font-family: var(--font-display); font-weight: var(--weight-display); font-stretch: var(--display-stretch);
+    font-size: var(--text-title); line-height: 1.1; text-decoration: none;
+  }
+  .menu__link:hover { color: var(--color-signal-ink); }
+  .menu__label { margin-top: var(--space-xl); margin-bottom: var(--space-xs); }
+  .menu__channels { list-style: none; display: grid; gap: var(--space-xs); }
+  .menu__ch {
+    display: flex; align-items: center; gap: var(--space-sm); min-height: 48px;
+    font-weight: var(--weight-strong); text-decoration: none;
+  }
+  a.menu__ch:hover { color: var(--color-signal-ink); }
+  .menu__biz { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs); min-height: 48px; margin-top: var(--space-sm); padding-block: var(--space-xs); border-bottom: 1px solid var(--color-rule); text-decoration: none; transition: color var(--dur-micro) var(--ease-out); }
+  .menu__biz-num { font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
+  .menu__biz:hover .menu__biz-num { color: var(--color-signal-ink); }
+  .menu__phone { width: 100%; margin-top: var(--space-md); font-variant-numeric: tabular-nums; }
+  :global(.menu__lang) { margin-top: var(--space-lg); min-height: 44px; color: var(--color-muted); }
+
+  @media (min-width: 25rem) {
+    .hdr__cta-long { display: inline; }
+    .hdr__cta-short { display: none; }
+  }
+  @media (min-width: 64rem) {
+    .hdr__nav { display: block; }
+    .hdr__burger { display: none; }
+    :global(.hdr__lang) { display: inline-flex !important; }
+    .hdr__end { gap: var(--space-lg); }
+    .hdr__in { gap: var(--space-lg); }
+    .hdr__in :global(.hdr__logo img) { height: 40px; }
+  }
+  @media (min-width: 64rem) and (max-width: 72rem) {
+    .hdr__links { gap: var(--space-md); }
+    .hdr__in { gap: var(--space-md); }
+    .hdr__end { gap: var(--space-md); }
+  }
+  @media (min-width: 80rem) {
+    .hdr__phone { display: inline-flex; }
+  }
+</style>

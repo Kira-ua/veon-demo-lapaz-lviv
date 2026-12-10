@@ -1,0 +1,64 @@
+---
+// #path — from the first call to the first lesson: four stages on one track (B-F013, B-F014, B-F016).
+---
+<section id="path" class="path section" aria-labelledby="path-title">
+  <div class="container">
+    <h2 id="path-title" class="h2 path__title">Від дзвінка до першого уроку</h2>
+    <ol class="track">
+      <li class="track__step">
+        <h3 class="track__h">Зустріч</h3>
+        <p class="track__p">Запишіться дзвінком або в месенджері.</p>
+      </li>
+      <li class="track__step">
+        <h3 class="track__h">Тестування рівня</h3>
+        <p class="track__p">Безкоштовно: англійська — 24 питання, іспанська — 36.</p>
+      </li>
+      <li class="track__step">
+        <h3 class="track__h">Пробне заняття</h3>
+        <p class="track__p"><span class="sub sub--plate">Не сподобалось — не платите</span></p>
+      </li>
+      <li class="track__step">
+        <h3 class="track__h">Старт навчання</h3>
+        <p class="track__p">Група до 6, пара або індивідуально, оплата помісячно.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .path__title { margin-bottom: var(--space-2xl); }
+  .track { list-style: none; counter-reset: stage; display: grid; gap: 0; position: relative; }
+  .track__step {
+    counter-increment: stage;
+    position: relative;
+    display: grid; gap: var(--space-xs);
+    padding: 0 0 var(--space-xl) calc(56px + var(--space-md));
+  }
+  .track__step::before {
+    content: counter(stage);
+    position: absolute; left: 0; top: 0;
+    display: grid; place-items: center;
+    width: 56px; height: 56px;
+    border: 2px solid var(--color-ink); border-radius: var(--radius);
+    background: var(--color-paper);
+    font-family: var(--font-display); font-weight: var(--weight-display); font-stretch: var(--display-stretch);
+    font-size: var(--text-title); line-height: 1;
+    z-index: var(--z-raised);
+  }
+  /* the track line */
+  .track__step::after {
+    content: ""; position: absolute; left: 27px; top: 56px; bottom: 0; width: 2px; background: var(--color-ink);
+  }
+  .track__step:last-child::after { display: none; }
+  .track__h { font-family: var(--font-display); font-weight: var(--weight-display); font-stretch: var(--display-stretch); font-size: var(--text-title); line-height: 1.1; padding-top: var(--space-sm); }
+  .track__p { color: var(--color-muted); max-width: 28ch; }
+  .track__p .sub--plate { color: var(--color-ink); font-size: var(--text-body); }
+
+  @media (min-width: 60rem) {
+    .track { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); }
+    .track__step { padding: var(--space-2xl) var(--space-md) 0 0; }
+    .track__step::after { left: 0; right: calc(-1 * var(--gap)); top: 27px; bottom: auto; width: auto; height: 2px; }
+    .track__step::before { top: 0; }
+    .track__h { padding-top: var(--space-md); }
+  }
+</style>

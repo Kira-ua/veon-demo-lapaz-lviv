@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import Logo from "../components/Logo.astro";
+---
+<Base lang="uk" title="Сторінку не знайдено — La Paz" description="Такої сторінки немає. Поверніться на головну La Paz, живої школи мов.">
+  <section class="nf container">
+    <Logo height={44} />
+    <h1 class="h2">Такої сторінки немає</h1>
+    <p class="lead">Можливо, адреса змінилась. Усе головне — на першій сторінці.</p>
+    <a class="btn" href="/">На головну</a>
+  </section>
+</Base>
+<style>
+  .nf { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: var(--space-lg); padding-block: var(--space-3xl); }
+</style>

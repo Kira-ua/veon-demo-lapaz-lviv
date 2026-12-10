@@ -1,0 +1,102 @@
+/* Hallmark · shape: custom · genre: editorial · theme: custom · job: book · idea: "Мова під кадром: кадри школи з субтитрами" · vibe: "живий урок, кінокадр, жовті субтитри, людяно" · paper: #F5F3F2 · accent: #DF261C (signal) + #F7E018 (seal) · display: Noto Sans Display · body: Ubuntu Sans · hero: леттербокс-кадр фото класу, під ним смуга субтитрів з H1 · nav: логотип, 5 якорів, телефон, кнопка «Пробне заняття», EN · footer: paper, логотип, адреса, канали словами · imagery: client photos · signature: жовта строка субтитрів під кожним реальним кадром, мови названі своїми мовами · axes: light/display-condensed/warm · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E (one photo per screen at most), answered by the subtitle band carrying the idea in type, not in more pictures */
+/* Hallmark · waive 39b · a.btn 56px · the client concept fixes the primary control at 56px so the one red action stays full width and easy to tap on phones */
+/* Hallmark · answered F4 · the ink button lives only on the yellow business band, where the client red would fight the seal colour; the page keeps one red primary */
+/* Hallmark · dismissed 59 · nine content sections are fixed by the client concept; the tenth block counted is the site footer, not a section */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md), filled from design/concept.md. */
+/* Client design tokens — only from design/concept.md (veon-concept colors, fonts). */
+:root {
+  /* Colour roles (concept §5, «Дизайн-система для FULL») */
+  --color-paper: #F5F3F2;
+  --color-paper-2: #EAE6E4;
+  --color-ink: #1B1615;
+  --color-muted: #5E5654;
+  --color-on-ink: #F5F3F2;
+  --color-on-ink-muted: #B9B0AD;
+  --color-signal: #DF261C;
+  --color-signal-ink: #B81E15;
+  --color-on-signal: #FFFBFA;
+  --color-seal: #F7E018;
+  --color-rule: #D9D3D0;
+  --color-signal-hover: color-mix(in oklab, var(--color-signal) 88%, var(--color-ink));
+  --color-ink-hover: color-mix(in oklab, var(--color-ink) 86%, var(--color-on-ink-muted));
+  --color-rule-on-ink: color-mix(in oklab, var(--color-on-ink-muted) 32%, var(--color-ink));
+  --color-rule-on-seal: color-mix(in oklab, var(--color-ink) 28%, var(--color-seal));
+  --color-input-border: color-mix(in oklab, var(--color-ink) 40%, var(--color-paper));
+
+  /* Base names used by the demo base */
+  --color-bg: var(--color-paper);
+  --color-text: var(--color-ink);
+  --color-accent: var(--color-signal-ink);
+  --color-focus: var(--color-signal-ink);
+
+  /* Type: Noto Sans Display (wdth 74, wght 720) + Ubuntu Sans (400, 600) */
+  --font-display: "Noto Sans Display Variable", "Noto Sans Display", system-ui, sans-serif;
+  --font-body: "Ubuntu Sans Variable", "Ubuntu Sans", system-ui, sans-serif;
+  --display-stretch: 74%;
+  --weight-display: 720;
+  --weight-strong: 600;
+  --weight-regular: 400;
+
+  /* Scale 1440 / 390: h1 80/40, h2 56/34, title 30/24, subtitle 22/18, body 18/17, small 15/14 */
+  --text-h1: clamp(2.5rem, 1.5rem + 3.9vw, 5rem);
+  --text-h2: clamp(2.125rem, 1.6rem + 2.2vw, 3.5rem);
+  --text-title: clamp(1.5rem, 1.3rem + 0.6vw, 1.875rem);
+  --text-format: clamp(1.625rem, 1.25rem + 0.9vw, 2rem);
+  --text-sub: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
+  --text-body: clamp(1.0625rem, 1rem + 0.1vw, 1.125rem);
+  --text-sm: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  /* Figures: «90%», sums, language names */
+  --text-figure: clamp(5rem, 0.5rem + 13.5vw, 12.5rem);
+  --text-amount: clamp(4rem, 1.5rem + 7vw, 7.5rem);
+  --text-bill: clamp(3.5rem, 1rem + 8.6vw, 8.5rem);
+  --text-bill-s: clamp(2.5rem, 1.5rem + 3.6vw, 4.5rem);
+
+  /* Space: 4/8 scale */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+  --gutter: clamp(1.25rem, 0.5rem + 2.3vw, 2.5rem);
+  --gap: clamp(1rem, 0.75rem + 0.6vw, 1.5rem);
+  --section-gap: clamp(5rem, 3rem + 5.5vw, 8.5rem);
+  --band-gap: clamp(4rem, 3rem + 3vw, 6rem);
+  --space: var(--gutter);
+  --container: 1360px;
+  --frame-max: 1680px;
+  --measure: 64ch;
+
+  /* Shape */
+  --radius: 2px;
+  --control-h: 56px;
+  --header-h: 64px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-in: cubic-bezier(.5, 0, .75, 0);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-tab: 240ms;
+  --dur-cue: 200ms;
+  --dur-settle: 900ms;
+  --dur: 420ms;
+
+  /* Layers */
+  --z-raised: 10;
+  --z-sticky-nav: 300;
+  --z-tooltip: 600;
+}
+
+@media (min-width: 64rem) {
+  :root { --header-h: 72px; }
+}
+@media (max-width: 40rem) {
+  :root { --dur-settle: 600ms; }
+}
